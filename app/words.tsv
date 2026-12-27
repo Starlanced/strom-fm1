@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MPL-2.0
+# STROM's words for a screen reader (fm1-reader): the text on the screen <TAB> what to say.
+# The address below is a PLACEHOLDER (the build needs one): put your site's here before publishing.
+# url: https://example.invalid/words/
+STROM	shtrome
+PWM	pulse width
+FDBK	feedback
+RESO	resonance

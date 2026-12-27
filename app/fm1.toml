@@ -1,0 +1,18 @@
+# STROM's build settings (fm1-base's tools/build.py)
+name = "strom"                 # the build's files: strom.fwsc
+id_prefix = "FM-1_744"         # package identity: STROM's own (free in thefirmwarehub.com's catalogue, 2026-12-27)
+usb_manufacturer = "STROM"
+usb_product = "STROM FM-1"
+ble = false                    # no radio: the RAM goes to the delay and the reverb
+usb_audio_in = true            # the output recordable over USB
+usb_audio_out = false
+cpu2 = true                    # the second core renders layers 3 and 4
+cpu2_fallback = true           # if it fails: one core until power-off, not a restart
+xdata2 = true                  # the scenes at 0xFE000 (app.h)
+o2 = ["strom_dsp.c", "scenes.c"]
+words = "words.tsv"
+tagline = "drones from the mains"
+licence = "MPL-2.0"
+description = "An electronic drone synth. Four layers of held chords on nine synthetic engines, each with a throb locked to one tempo, into dirt, filter, delay and a long reverb, with macros, freeze, eleven punch effects and thirty-two scenes that glide into each other. No sequencer."
+tags = ["synth", "experimental"]
+credits = "Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). Interface after MONODRONE. Fonts: Barlow (SIL OFL 1.1)."
