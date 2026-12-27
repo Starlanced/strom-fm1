@@ -1,0 +1,311 @@
+# STROM: silent until PLAY, chords that stay, layers, pages, scenes, macros, freeze, punches, saving, MIDI
+wait 1500
+master 4096
+expect scene 1
+expect on 0
+peakreset
+wait 500
+expect peak_db_max -80
+tap PLAY
+expect on 7
+wait 6000
+peakreset
+wait 1000
+expect peak_db_min -14
+expect peak_db_max 0
+shot s1_play.png
+# a chord, let go, stays; a fresh key begins another
+key w0 down
+wait 60
+key w2 down
+wait 60
+key b3 down
+wait 60
+expect nv 3
+expect note0 29
+key w0 up
+key w2 up
+key b3 up
+wait 300
+expect nv 3
+tapkey w2
+wait 60
+expect nv 1
+expect note0 33
+wait 3000
+peakreset
+wait 500
+expect peak_db_min -20
+# SELECT goes round; ALGO the engine; SEQ in and out
+turn SELECT 1
+wait 60
+expect sel 2
+turn SELECT -1
+wait 60
+turn SELECT -1
+wait 60
+expect sel 4
+tap SEQ
+expect on 15
+tap SEQ
+expect on 7
+turn SELECT 1
+wait 60
+expect sel 1
+turn ALGO 1
+wait 60
+expect eng 1
+shot s2_engine.png
+press GLO
+tapkey w1
+wait 60
+release GLO
+expect on 5
+expect page 0
+press GLO
+tapkey w1
+wait 60
+release GLO
+expect on 7
+# pages
+tap HOME
+expect page 1
+wait 200
+shot s3_shape.png
+tap HOME
+expect page 2
+tap HOME
+expect page 0
+tap EDIT
+expect page 1
+tap LFO
+expect page 3
+wait 200
+shot s4_pulse.png
+tap LFO
+expect page 4
+tap LFO
+expect page 5
+wait 200
+shot s5_scene.png
+tap GLO
+expect page 6
+wait 200
+shot s6_mix.png
+tap GLO
+expect page 7
+tap ENV
+expect page 8
+turn K1 6
+wait 60
+expect macro0 >0
+press ENV
+turn K4 1
+wait 60
+release ENV
+expect macro3 127
+expect page 8
+wait 200
+shot s7_macro.png
+press ENV
+tap GLO
+release ENV
+expect macro0 0
+expect macro3 0
+expect page 8
+tap ENV
+expect page 9
+tap HOME
+expect page 0
+# SEL held: a knob springs back; octaves stay
+press SEL
+turn K4 -20
+wait 60
+expect p3 <90
+release SEL
+wait 60
+expect p3 96
+press SEL
+tap OCT+
+release SEL
+expect note0 45
+press GLO
+tap OCT-
+release GLO
+expect note0 33
+# REC: tapped in time, the tempo
+tap REC
+wait 420
+tap REC
+wait 420
+tap REC
+wait 420
+tap REC
+expect bpm >105
+expect bpm <150
+# FREEZE goes on when every layer has gone
+tap ARP
+expect freeze 1
+tap PLAY
+expect on 0
+wait 9000
+peakreset
+wait 1000
+expect peak_db_min -45
+shot s8_frozen.png
+tap ARP
+tap PLAY
+wait 3000
+# FX: punches; twice, latched; HOME leaves
+tap FX
+expect page 10
+key b0 down
+wait 500
+expect punch 1
+shot s9_punch.png
+key b0 up
+wait 60
+expect punch 0
+tapkey b8
+wait 60
+tapkey b8
+wait 60
+expect punch 256
+tap FX
+expect page 11
+tap HOME
+expect page 0
+expect punch 256
+tap FX
+tapkey b8
+wait 60
+expect punch 0
+tap HOME
+# scenes glide while it sounds, and wait for PLAY when it does not
+turn PRESET 1
+wait 60
+expect scene 2
+expect on 7
+expect morph 1
+expect dirty 0
+wait 6000
+expect morph 0
+press SEL
+tapkey w8
+wait 60
+release SEL
+expect scene 9
+expect on 15
+# saved into another slot, renamed, across a restart; a record a save
+turn K1 5
+wait 60
+expect dirty 1
+press SAVE
+tapkey w15
+wait 60
+release SAVE
+expect scene 16
+expect dirty 0
+expect data.0xFE000 165
+expect data.0xFE07C 255
+expect data.0x93000 255
+expect data.0xFC000 255
+expect data.0xFFF00 -1
+wait 600
+tap SAVE
+expect data.0xFE07C 165
+wait 60
+tap SAVE
+wait 60
+turn K2 1
+wait 60
+shot s10_rename.png
+tap SAVE
+expect name0 80
+expect data.0xFE0F8 165
+expect data.0xFE174 255
+wait 600
+tap PLAY
+wait 200
+reboot
+wait 1500
+expect scene 16
+expect name0 80
+expect on 0
+expect p0 >30
+tap PLAY
+expect on 15
+turn K1 30
+wait 200
+turn K1 30
+wait 100
+tap SAVE
+wait 100
+expect dirty 0
+reboot
+wait 1500
+expect name0 80
+expect p0 >60
+# the last two records damaged: the one before them counts
+data_write 0xFE100 000000000000000000000000000000000000000000000000
+data_write 0xFE180 000000000000000000000000000000000000000000000000
+reboot
+wait 1500
+expect scene 16
+expect name0 79
+# scenes 17 to 32: SEL and the second black key
+press SEL
+key b1 down
+wait 60
+key b1 up
+wait 200
+shot s11_bank.png
+tapkey w1
+wait 60
+release SEL
+expect scene 18
+expect name0 72
+turn PRESET -1
+wait 60
+turn PRESET -1
+wait 60
+expect scene 16
+press SEL
+key b0 down
+wait 60
+key b0 up
+tapkey w0
+wait 60
+release SEL
+expect scene 1
+expect p0 52
+turn PRESET -1
+wait 60
+expect scene 32
+wait 1500
+shot s12_last.png
+turn PRESET 1
+wait 60
+expect scene 1
+# MIDI: a chord, held after it is let go
+midi USB 90 2D 64
+midi USB 90 34 64
+wait 100
+expect nv 2
+expect on 1
+midi USB 80 2D 00
+midi USB 80 34 00
+wait 3000
+expect nv 2
+peakreset
+wait 500
+expect peak_db_min -25
+midi USB B0 07 00
+wait 100
+expect p3 0
+# all out: silence
+tap PLAY
+wait 25000
+peakreset
+wait 1000
+expect peak_db_max -60
