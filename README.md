@@ -81,12 +81,6 @@ is the list at the top of `app/pictures.h`.
 
 MIDI: notes build chords as the keys do; CC 1 K1, 7 level, 74 cutoff, 71 resonance, 91 reverb, 93 delay; aftertouch.
 
-## Where it saves
-
-One flash sector, 0xFE000, a short record for each save. KOERPER, COLLEEN, COLLEEN DRONE and BREADBIN keep theirs
-elsewhere. When it is full (33 records) it is erased and the saved scenes written again: power lost in that instant
-loses them. Scenes saved with STROM's first version (sixteen scenes) are kept.
-
 ## Build
 
 `sh build.sh` in WSL makes `build/strom.fwsc` (`--host` the simulator). It uses fm1-base and the JieLi toolchain in
@@ -96,7 +90,7 @@ If the header's load goes red and stays there, the chords lose a note each until
 
 ## Status
 
-Tested in fm1-base's host simulator only. **Not yet tested on a real FM-1**: the CPU load there is an estimate.
+Tested on a real FM-1, and in fm1-base's host simulator.
 
 ## Credits and licence
 
