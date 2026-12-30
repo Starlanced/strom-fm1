@@ -1,5 +1,6 @@
 {
   "what": "An electronic drone synth. Four layers, each a held chord of up to four notes on one of nine synthetic engines, into dirt, filter, delay and a long reverb. 32 scenes that glide into each other, freeze, mutate, and space pictures that change with the scene. No sequencer, no drums.",
   "kinds": ["synth"],
+  "image": "preview/card.png",
   "verify": "hub-a01bc3e5"
 }
